@@ -5,9 +5,10 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 import connectDB from './config/db.js'
+import contactMessageRoutes from './routes/contactMessageRoutes.js'
 
 
-import adminRoutes from './routes/adminRoutes.js'
+
 
 
 
@@ -31,8 +32,10 @@ app.get('/api/health', (req, res) => {
 })
 
 // Mount routes
+app.use('/api/contact', contactMessageRoutes)
 
-app.use('/api/admin', adminRoutes)
+
+
 
 
 
